@@ -7,149 +7,202 @@
     <title>Grupo Octa — Unidade Senhor Smart BH</title>
     <style>
       :root {
-        --bg-navy: #07192f;
-        --bg-card: #0d2746;
-        --accent-orange: #ff7a00;
-        --text-white: #f4f7fb;
-        --text-muted: #b6c6d8;
+        --navy: #07192f;
+        --card: #0d2746;
+        --orange: #ff7a00;
+        --text: #f4f7fb;
+        --muted: #b8c8da;
         --border: rgba(255, 255, 255, 0.14);
       }
-
-      * {
-        box-sizing: border-box;
-      }
-
+      * { box-sizing: border-box; }
       body {
         margin: 0;
-        min-height: 100vh;
         font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-        background: radial-gradient(circle at top, #103259 0%, var(--bg-navy) 65%);
-        color: var(--text-white);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        padding: 24px;
+        background: radial-gradient(circle at top, #123863 0%, var(--navy) 65%);
+        color: var(--text);
+        min-height: 100vh;
       }
-
-      .card {
-        width: 100%;
-        max-width: 640px;
-        background: var(--bg-card);
-        border: 1px solid var(--border);
-        border-radius: 18px;
-        padding: 28px;
-        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
-      }
-
-      .brand {
-        display: flex;
-        align-items: center;
-        gap: 16px;
-        margin-bottom: 20px;
-      }
-
-      .brand img {
-        width: 72px;
-        height: 72px;
-        object-fit: cover;
-        border-radius: 14px;
-        border: 2px solid var(--accent-orange);
-        background: #ffffff;
-      }
-
-      .brand h1 {
-        margin: 0;
-        font-size: 1.4rem;
-        color: var(--accent-orange);
-        letter-spacing: 0.02em;
-      }
-
-      .brand p {
-        margin: 4px 0 0;
-        color: var(--text-white);
-        font-size: 0.98rem;
-      }
-
-      .status {
-        background: rgba(255, 255, 255, 0.05);
-        border-left: 4px solid var(--accent-orange);
-        padding: 14px 16px;
-        border-radius: 10px;
-        color: var(--text-muted);
-        line-height: 1.5;
-        font-size: 0.95rem;
-      }
-
-      .actions {
-        margin-top: 22px;
+      header {
         display: flex;
         flex-wrap: wrap;
-        gap: 12px;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 18px 24px;
+        border-bottom: 1px solid var(--border);
+        background: rgba(7, 25, 47, 0.85);
       }
-
-      .btn {
-        display: inline-block;
-        text-decoration: none;
-        padding: 11px 16px;
-        border-radius: 10px;
-        font-weight: 600;
-        font-size: 0.92rem;
+      .brand { display: flex; align-items: center; gap: 14px; }
+      .brand img {
+        width: 56px; height: 56px; object-fit: cover;
+        border-radius: 12px; border: 2px solid var(--orange); background: #fff;
       }
-
-      .btn-primary {
-        background: var(--accent-orange);
-        color: #07192f;
-      }
-
-      .btn-secondary {
+      .brand h1 { margin: 0; font-size: 1.25rem; color: var(--orange); }
+      .brand p { margin: 2px 0 0; font-size: 0.9rem; color: var(--muted); }
+      nav { display: flex; flex-wrap: wrap; gap: 8px; }
+      nav button {
+        background: transparent;
+        color: var(--text);
         border: 1px solid var(--border);
-        color: var(--text-white);
+        padding: 9px 14px;
+        border-radius: 10px;
+        cursor: pointer;
+        font-weight: 600;
       }
-
-      .note {
-        margin-top: 18px;
-        font-size: 0.84rem;
-        color: var(--text-muted);
+      nav button.active {
+        background: var(--orange);
+        color: var(--navy);
+        border-color: var(--orange);
       }
+      main { max-width: 980px; margin: 28px auto; padding: 0 20px; }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 14px;
+        margin-bottom: 20px;
+      }
+      .box {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 18px;
+      }
+      .box h2, .box h3 { margin: 0 0 10px; color: var(--orange); font-size: 1rem; }
+      .row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+      input, select, button.action {
+        padding: 10px 12px;
+        border-radius: 10px;
+        border: 1px solid var(--border);
+        background: var(--navy);
+        color: var(--text);
+      }
+      button.action {
+        background: var(--orange);
+        color: var(--navy);
+        font-weight: 700;
+        cursor: pointer;
+        border: none;
+      }
+      table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+      th, td { text-align: left; padding: 10px; border-bottom: 1px solid var(--border); }
+      .hidden { display: none; }
     </style>
   </head>
   <body>
-    <main class="card">
+    <header>
       <div class="brand">
-        <img src="./Octa/logo.jpg" alt="Logo Grupo Octa — Unidade Senhor Smart BH" />
+        <img src="./Octa/logo.jpg" alt="Grupo Octa — Unidade Senhor Smart BH" />
         <div>
           <h1>Grupo Octa</h1>
           <p>Unidade Senhor Smart BH</p>
         </div>
       </div>
+      <nav>
+        <button class="active" data-tab="painel">Painel</button>
+        <button data-tab="os">Ordens (OS)</button>
+        <button data-tab="caixa">Caixa</button>
+      </nav>
+    </header>
 
-      <div class="status">
-        Base inicial publicada no repositório. O componente principal
-        <strong>Octa/grupo_octa_unidade_senhor_smart_bh.tsx</strong> está
-        armazenado no GitHub e precisa de compilação (React/Next.js) ou de
-        integração com o ambiente de produção para operar o painel completo.
-      </div>
+    <main>
+      <section id="tab-painel">
+        <div class="grid">
+          <div class="box"><h2>OS Abertas</h2><strong id="kpi-abertas">0</strong></div>
+          <div class="box"><h2>Em Bancada / URA</h2><strong id="kpi-bancada">0</strong></div>
+          <div class="box"><h2>Saldo Local</h2><strong id="kpi-saldo">R$ 0,00</strong></div>
+        </div>
+        <div class="box">
+          <h3>Acesso rápido</h3>
+          <p style="color: var(--muted); margin: 0;">
+            Versão web estática ativa no GitHub Pages (dados salvos localmente neste navegador até ligar o PostgreSQL/API).
+          </p>
+        </div>
+      </section>
 
-      <div class="actions">
-        <a
-          class="btn btn-primary"
-          href="./Octa/grupo_octa_unidade_senhor_smart_bh.tsx"
-          >Ver arquivo .tsx</a
-        >
-        <a
-          class="btn btn-secondary"
-          href="https://github.com/senhorsmartbh/octaunidadebh"
-          target="_blank"
-          rel="noopener noreferrer"
-          >Abrir repositório</a
-        >
-      </div>
+      <section id="tab-os" class="hidden">
+        <div class="box">
+          <h3>Nova Ordem de Serviço</h3>
+          <div class="row">
+            <input id="os-cliente" placeholder="Cliente / Aparelho" />
+            <select id="os-etapa">
+              <option>Cliente novo</option>
+              <option>Em análise</option>
+              <option>Aguardando aprovação</option>
+              <option>Em bancada</option>
+              <option>Pronto</option>
+            </select>
+            <button class="action" id="btn-add-os">Adicionar</button>
+          </div>
+          <table>
+            <thead><tr><th>Item</th><th>Etapa</th></tr></thead>
+            <tbody id="os-lista"></tbody>
+          </table>
+        </div>
+      </section>
 
-      <p class="note">
-        Dica: quando subir a arte final da marca, substitua
-        <code>./Octa/logo.jpg</code> pela imagem sem &ldquo;OCTASMART&rdquo; e sem
-        &ldquo;Assistência Técnica Multimarcas&rdquo;.
-      </p>
+      <section id="tab-caixa" class="hidden">
+        <div class="box">
+          <h3>Lançamento Rápido</h3>
+          <div class="row">
+            <select id="cx-tipo">
+              <option value="entrada">Entrada (+)</option>
+              <option value="saida">Saída (-)</option>
+            </select>
+            <input id="cx-valor" type="number" step="0.01" placeholder="Valor (R$)" />
+            <button class="action" id="btn-add-cx">Salvar</button>
+          </div>
+        </div>
+      </section>
     </main>
+
+    <script>
+      const KEY = "octa_bh_state_v1";
+      const state = JSON.parse(localStorage.getItem(KEY) || '{"os":[],"saldo":0}');
+
+      function save() {
+        localStorage.setItem(KEY, JSON.stringify(state));
+        render();
+      }
+
+      function render() {
+        document.getElementById("kpi-abertas").textContent = state.os.length;
+        document.getElementById("kpi-bancada").textContent = state.os.filter(x => x.etapa === "Em bancada").length;
+        document.getElementById("kpi-saldo").textContent = state.saldo.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+        document.getElementById("os-lista").innerHTML = state.os
+          .map(x => `<tr><td>${x.cliente}</td><td>${x.etapa}</td></tr>`)
+          .join("");
+      }
+
+      document.querySelectorAll("nav button").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("nav button").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          const tab = btn.dataset.tab;
+          ["painel", "os", "caixa"].forEach(id => {
+            document.getElementById("tab-" + id).classList.toggle("hidden", id !== tab);
+          });
+        });
+      });
+
+      document.getElementById("btn-add-os").addEventListener("click", () => {
+        const cliente = document.getElementById("os-cliente").value.trim();
+        const etapa = document.getElementById("os-etapa").value;
+        if (!cliente) return;
+        state.os.unshift({ cliente, etapa });
+        document.getElementById("os-cliente").value = "";
+        save();
+      });
+
+      document.getElementById("btn-add-cx").addEventListener("click", () => {
+        const tipo = document.getElementById("cx-tipo").value;
+        const val = parseFloat(document.getElementById("cx-valor").value);
+        if (Number.isNaN(val)) return;
+        state.saldo += tipo === "entrada" ? val : -val;
+        document.getElementById("cx-valor").value = "";
+        save();
+      });
+
+      render();
+    </script>
   </body>
 </html>
