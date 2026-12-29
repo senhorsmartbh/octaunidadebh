@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#07192F" />
+    <title>Grupo Octa — Unidade Senhor Smart BH</title>
+    <style>
+      :root {
+        --bg-navy: #07192f;
+        --bg-card: #0d2746;
+        --accent-orange: #ff7a00;
+        --text-white: #f4f7fb;
+        --text-muted: #b6c6d8;
+        --border: rgba(255, 255, 255, 0.14);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+        background: radial-gradient(circle at top, #103259 0%, var(--bg-navy) 65%);
+        color: var(--text-white);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+      }
+
+      .card {
+        width: 100%;
+        max-width: 640px;
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        padding: 28px;
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        margin-bottom: 20px;
+      }
+
+      .brand img {
+        width: 72px;
+        height: 72px;
+        object-fit: cover;
+        border-radius: 14px;
+        border: 2px solid var(--accent-orange);
+        background: #ffffff;
+      }
+
+      .brand h1 {
+        margin: 0;
+        font-size: 1.4rem;
+        color: var(--accent-orange);
+        letter-spacing: 0.02em;
+      }
+
+      .brand p {
+        margin: 4px 0 0;
+        color: var(--text-white);
+        font-size: 0.98rem;
+      }
+
+      .status {
+        background: rgba(255, 255, 255, 0.05);
+        border-left: 4px solid var(--accent-orange);
+        padding: 14px 16px;
+        border-radius: 10px;
+        color: var(--text-muted);
+        line-height: 1.5;
+        font-size: 0.95rem;
+      }
+
+      .actions {
+        margin-top: 22px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+
+      .btn {
+        display: inline-block;
+        text-decoration: none;
+        padding: 11px 16px;
+        border-radius: 10px;
+        font-weight: 600;
+        font-size: 0.92rem;
+      }
+
+      .btn-primary {
+        background: var(--accent-orange);
+        color: #07192f;
+      }
+
+      .btn-secondary {
+        border: 1px solid var(--border);
+        color: var(--text-white);
+      }
+
+      .note {
+        margin-top: 18px;
+        font-size: 0.84rem;
+        color: var(--text-muted);
+      }
+    </style>
+  </head>
+  <body>
+    <main class="card">
+      <div class="brand">
+        <img src="./Octa/logo.jpg" alt="Logo Grupo Octa — Unidade Senhor Smart BH" />
+        <div>
+          <h1>Grupo Octa</h1>
+          <p>Unidade Senhor Smart BH</p>
+        </div>
+      </div>
+
+      <div class="status">
+        Base inicial publicada no repositório. O componente principal
+        <strong>Octa/grupo_octa_unidade_senhor_smart_bh.tsx</strong> está
+        armazenado no GitHub e precisa de compilação (React/Next.js) ou de
+        integração com o ambiente de produção para operar o painel completo.
+      </div>
+
+      <div class="actions">
+        <a
+          class="btn btn-primary"
+          href="./Octa/grupo_octa_unidade_senhor_smart_bh.tsx"
+          >Ver arquivo .tsx</a
+        >
+        <a
+          class="btn btn-secondary"
+          href="https://github.com/senhorsmartbh/octaunidadebh"
+          target="_blank"
+          rel="noopener noreferrer"
+          >Abrir repositório</a
+        >
+      </div>
+
+      <p class="note">
+        Dica: quando subir a arte final da marca, substitua
+        <code>./Octa/logo.jpg</code> pela imagem sem &ldquo;OCTASMART&rdquo; e sem
+        &ldquo;Assistência Técnica Multimarcas&rdquo;.
+      </p>
+    </main>
+  </body>
+</html>
